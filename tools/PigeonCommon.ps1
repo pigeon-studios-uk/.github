@@ -165,13 +165,28 @@ function Assert-GitHubToken {
 
 # --- Projects on GitLab ---------------------------------------------------------------------------
 
+# The GitLab project at exactly this path ("pigeon-studios/bots/tipoff"), or $null. When a project is renamed or
+# moved, its old path keeps redirecting to it and GET /projects/<path> follows the redirect, handing back the
+# renamed project. That isn't a project at this path, so it counts as none (GitLab lets a new project take the
+# path, which removes the redirect).
+function Get-GitLabProject([string] $fullPath) {
+    $found = Get-Url "$api/projects/$([uri]::EscapeDataString($fullPath))" $headers
+    if ($found.Status -ne 200) { return $null }
+    $project = $found.Content | ConvertFrom-Json
+    if ($project.path_with_namespace -ne $fullPath) {
+        Write-Host "  $fullPath is only a redirect to $($project.path_with_namespace), left by a rename or move, so there's no project at $fullPath." -ForegroundColor Yellow
+        return $null
+    }
+    $project
+}
+
 # Finds a project from its path or slug ("pigeon-notes", "notes", "pg-shrike", "shrike") wherever it lives.
 function Find-PigeonProject([string] $slug) {
     $names = @($slug, "pigeon-$slug", "pg-$slug") | Select-Object -Unique
     foreach ($area in 'fivem/releases/github', 'fivem/dev-releases', 'tools', 'bots', 'web') {
         foreach ($name in $names) {
-            $found = Get-Url "$api/projects/$([uri]::EscapeDataString("$gitlabGroup/$area/$name"))" $headers
-            if ($found.Status -eq 200) { return $found.Content | ConvertFrom-Json }
+            $project = Get-GitLabProject "$gitlabGroup/$area/$name"
+            if ($project) { return $project }
         }
     }
     throw "There's no project called $slug on GitLab. Create it with New-PigeonProject.ps1."

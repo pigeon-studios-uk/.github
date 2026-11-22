@@ -151,6 +151,11 @@ if ($gitlabToken) {
     Assert-GitLabToken
     if ((Get-Url "$api/namespaces/$([uri]::EscapeDataString($namespace))" $headers).Status -ne 200) { throw "The GitLab token can't see the group $namespace." }
     if (-not (Test-Git ls-remote --heads git@gitlab.com:pigeon-studios/repo-standards.git main)) { throw "Can't reach GitLab over SSH, so the first push would fail. Check the key in ~/.ssh (handbook: Working locally)." }
+    # A path left behind by renaming another project only redirects to it, so it doesn't count: the new project
+    # is created there instead of adding to (and pushing over) the renamed one.
+    $existing = Get-GitLabProject "$namespace/$path"
+    if ($existing) { Write-Host "  GitLab project already exists: $($existing.web_url)" -ForegroundColor DarkGray }
+    else { Write-Host "  GitLab project $namespace/$path doesn't exist yet$(if ($DryRun) { ' and would be created' } else { ' and will be created' })." }
 }
 
 if ($DryRun) { Write-Host 'Dry run: nothing changed.' -ForegroundColor Yellow; return }
@@ -395,10 +400,9 @@ $todo = New-Object System.Collections.Generic.List[string]
 $project = $null
 
 if ($gitlabToken) {
-    $found = Get-Url "$api/projects/$([uri]::EscapeDataString("$namespace/$path"))" $headers
-    if ($found.Status -eq 200) {
-        $project = $found.Content | ConvertFrom-Json
-        Write-Host "  GitLab project already exists: $($project.web_url)" -ForegroundColor DarkGray
+    $project = $existing
+    if ($project) {
+        Write-Host "  Using the existing GitLab project: $($project.web_url)" -ForegroundColor DarkGray
     } else {
         $ns = Invoke-GitLab GET "/namespaces/$([uri]::EscapeDataString($namespace))"
         $project = Invoke-GitLab POST '/projects' @{
