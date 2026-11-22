@@ -91,6 +91,12 @@ foreach ($file in $rulesetFiles) {
 $repo = Get-Url "https://api.github.com/repos/$org/$path" $ghHeaders
 $repoExists = $repo.Status -eq 200
 $live = if ($repoExists) { $repo.Content | ConvertFrom-Json } else { $null }
+# A renamed repository's old name redirects to it, and the request follows, so that's no repository at this name.
+if ($live -and $live.full_name -ne "$org/$path") {
+    Write-Host "  $org/$path is only a redirect to $($live.full_name), left by a rename or transfer, so there's no repository at $org/$path." -ForegroundColor Yellow
+    $repoExists = $false
+    $live = $null
+}
 if ($DryRun) {
     Write-Host ''
     Write-Host "  GitHub repository $(if ($repoExists) { 'exists; only missing settings would be added' } else { 'would be created' })."

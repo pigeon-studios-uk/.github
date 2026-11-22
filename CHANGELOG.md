@@ -4,6 +4,12 @@ All notable changes to the Pigeon Studios repository standards are documented he
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.15.2] - 2026-11-22
+
+### Fixed
+
+- A renamed or moved GitLab project's old path keeps redirecting to it, and the tools followed the redirect: `New-PigeonProject.ps1` run for a new project at that old path took the renamed project for it, so it created nothing, protected `v*` tags on the renamed project and pushed the new first commit to it (GitLab only refused because the histories differ). This happened when `bots/tipoff` became `bots/tipoff-hosted` and New was run for a new free `bots/tipoff`. A project only counts now if its path is the one asked for; otherwise the tools say the path is just a redirect to the renamed project, and New creates the new project there (which removes the redirect). `-DryRun` now also says whether the GitLab project exists or would be created. `Publish-PigeonProject.ps1` and `Release-PigeonProject.ps1` find projects the same way, so they can't act on a renamed project either, and Publish treats a renamed GitHub repository's old name the same way.
+
 ## [2.15.1] - 2026-11-20
 
 ### Fixed
