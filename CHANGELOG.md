@@ -4,6 +4,13 @@ All notable changes to the Pigeon Studios repository standards are documented he
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.16.0] - 2026-11-28
+
+### Added
+
+- Bots with a hosted and a public copy get a GitLab subgroup of their own: `bots/tipoff` holds `tipoff-hosted` (private, deploys) and `tipoff-public` (free, mirrored to GitHub). The lite bots will follow. `Publish-PigeonProject.ps1` and `Release-PigeonProject.ps1` find the public copy from the bot's slug (`-Slug tipoff`), or either copy by its own name.
+- A free project whose `.gitlab-ci.yml` sets `PS_GITHUB_REPO` (CI Templates 1.5.0) is published and released under that GitHub name instead of its GitLab path, so `tipoff-public` stays `pigeon-studios-uk/tipoff` on GitHub.
+
 ## [2.15.2] - 2026-11-22
 
 ### Fixed

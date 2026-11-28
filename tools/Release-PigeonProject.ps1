@@ -91,7 +91,7 @@ if ($alreadyCommitted) {
     Write-Host "  $Version is already in CHANGELOG.md and the version files; going straight to the checks." -ForegroundColor DarkGray
 } else {
     if ($changelog -match "(?m)^## \[$([regex]::Escape($Version))\]") { throw "CHANGELOG.md already has a section for $Version, but the version files say $current. Fix that first." }
-    $repoUrl = if ($free) { "https://github.com/$org/$($project.path)" } else { $project.web_url }
+    $repoUrl = if ($free) { "https://github.com/$org/$(Get-GitHubName $project)" } else { $project.web_url }
     $date = (Get-Date).ToString('yyyy-MM-dd')
     $newChangelog = Update-Changelog $changelog $Version $date $repoUrl $free
     $preview = [regex]::Match($newChangelog, "(?ms)^## \[$([regex]::Escape($Version))\].*?(?=^## \[|^<!--|^\[[^\]]+\]: |\z)").Value.Trim()

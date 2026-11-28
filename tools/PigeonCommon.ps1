@@ -180,7 +180,9 @@ function Get-GitLabProject([string] $fullPath) {
     $project
 }
 
-# Finds a project from its path or slug ("pigeon-notes", "notes", "pg-shrike", "shrike") wherever it lives.
+# Finds a project from its path or slug ("pigeon-notes", "notes", "pg-shrike", "shrike") wherever it lives. A bot
+# with a hosted and a public copy has a subgroup of its own (bots/tipoff holds tipoff-hosted and tipoff-public): its
+# slug ("tipoff") finds the public copy, the one that's released, and either copy's own name finds that copy.
 function Find-PigeonProject([string] $slug) {
     $names = @($slug, "pigeon-$slug", "pg-$slug") | Select-Object -Unique
     foreach ($area in 'fivem/releases/github', 'fivem/dev-releases', 'tools', 'bots', 'web') {
@@ -189,7 +191,19 @@ function Find-PigeonProject([string] $slug) {
             if ($project) { return $project }
         }
     }
+    $stem = $slug -replace '-(public|hosted)$', ''
+    $name = if ($slug -eq $stem) { "$stem-public" } else { $slug }
+    $project = Get-GitLabProject "$gitlabGroup/bots/$stem/$name"
+    if ($project) { return $project }
     throw "There's no project called $slug on GitLab. Create it with New-PigeonProject.ps1."
+}
+
+# The GitHub repository a free project is mirrored to: its GitLab path, unless its .gitlab-ci.yml sets PS_GITHUB_REPO
+# (CI Templates 1.5.0), as a bot's public copy does: bots/tipoff/tipoff-public is pigeon-studios-uk/tipoff.
+function Get-GitHubName($project) {
+    $ci = Get-ProjectFile $project '.gitlab-ci.yml'
+    if ($ci -and $ci -match '(?m)^\s*PS_GITHUB_REPO:\s*["'']?([A-Za-z0-9._-]+)') { return $Matches[1] }
+    $project.path
 }
 
 function Get-ProjectFile($project, [string] $file) {

@@ -40,7 +40,7 @@ Assert-GitHubToken
 
 $project = Find-PigeonProject $Slug
 if ($project.path_with_namespace -match '/(dev-releases)/') { throw "$($project.path_with_namespace) is a paid project. Paid work never goes on GitHub." }
-$path = $project.path
+$path = Get-GitHubName $project
 $githubUrl = "https://github.com/$org/$path"
 Write-Host "  GitLab project    $($project.web_url)"
 Write-Host "  GitHub            $githubUrl"
