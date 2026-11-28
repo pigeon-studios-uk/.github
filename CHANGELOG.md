@@ -4,6 +4,12 @@ All notable changes to the Pigeon Studios repository standards are documented he
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.16.1] - 2026-11-28
+
+### Fixed
+
+- The Internal badge moved from the Bots group to each private bot project, because a bot's public copy (`bots/tipoff/tipoff-public`) is in Bots too and showed it. `New-PigeonProject.ps1` adds it to a new Internal bot project.
+
 ## [2.16.0] - 2026-11-28
 
 ### Added

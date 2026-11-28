@@ -420,6 +420,13 @@ if ($gitlabToken) {
         Write-Host '  v* tags protected (Maintainers create, nobody moves or deletes).' -ForegroundColor Green
     }
 
+    # The Internal badge is on each private bot project, not on the Bots group, because a bot's public copy
+    # (bots/<bot>/<bot>-public) is in Bots too and isn't internal.
+    if ($Kind -eq 'Internal' -and $Area -eq 'Bots' -and -not (@(Invoke-GitLab GET "/projects/$($project.id)/badges") | Where-Object { $_.kind -eq 'project' -and $_.name -eq 'Internal' })) {
+        Invoke-GitLab POST "/projects/$($project.id)/badges" @{ name = 'Internal'; image_url = 'https://img.shields.io/badge/internal-not%20released-555555'; link_url = 'https://gitlab.com/pigeon-studios/bots' } | Out-Null
+        Write-Host '  Internal badge added.' -ForegroundColor Green
+    }
+
     if ($Icon) {
         # Invoke-RestMethod in Windows PowerShell can't send multipart forms, so curl.exe uploads the avatar.
         $status = & curl.exe --silent --output NUL --write-out '%{http_code}' --request PUT --header "PRIVATE-TOKEN: $gitlabToken" --form "avatar=@$Icon" "$api/projects/$($project.id)"
