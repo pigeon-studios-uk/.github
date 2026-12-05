@@ -31,6 +31,16 @@ The pages below are the published, current versions. The licence files in each r
 
 Free resources on GitHub use the [Pigeon Studios Free Licence](licences/free/LICENSE.md): free to use and modify on any number of servers and communities, including ones that make money, with no reuploading, reselling, bundling or escrow. Each repository includes its own copy in `LICENSE.md`.
 
+## Free apps
+
+Our free desktop apps are released as programs only, without their source code, so they use the [Free App Licence (EULA)](https://pigeonstudios.co.uk/legal/app-licence/) instead of the Free Licence: free to use, with no sharing the file, changing or reverse engineering it, or reselling it.
+
+| Page | What it covers |
+|---|---|
+| [Free App Licence (EULA)](https://pigeonstudios.co.uk/legal/app-licence/) | What you can and can't do with our free desktop apps |
+| [Steam Achievement Hunter Terms of Use and Disclaimer](https://pigeonstudios.co.uk/legal/achievement-hunter-terms/) | The rules and risks of using Steam Achievement Hunter |
+| [Steam Achievement Hunter Privacy Notice](https://pigeonstudios.co.uk/legal/achievement-hunter-privacy/) | What the app keeps on your PC and what it sends to Steam and GitHub |
+
 ## Privacy and the website
 
 | Page | What it covers |
@@ -51,4 +61,4 @@ These policies apply to every Pigeon Studios repository unless it has its own ve
 - [Security Policy](SECURITY.md): report vulnerabilities and exploits privately, never in a public issue
 - [Support](SUPPORT.md)
 
-Pigeon Studios resources are mods for GTA V and FiveM. We're not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Cfx.re.
+Pigeon Studios makes mods for GTA V and FiveM, Discord bots, and apps that work with Steam. We're not affiliated with or endorsed by Rockstar Games, Take-Two Interactive, Cfx.re, Discord or Valve Corporation.

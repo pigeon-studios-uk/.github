@@ -4,6 +4,16 @@ All notable changes to the Pigeon Studios repository standards are documented he
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.17.0] - 2026-12-05
+
+### Added
+
+- `LEGAL.md`: a Free apps section, for our free desktop apps released without source code, linking the new Free App Licence (EULA) and Steam Achievement Hunter's Terms of Use and Privacy Notice on the website.
+
+### Changed
+
+- `LEGAL.md`: the closing line now covers Discord bots and Steam apps as well as GTA V and FiveM mods, and says we're not affiliated with Discord or Valve either.
+
 ## [2.16.1] - 2026-11-28
 
 ### Fixed
