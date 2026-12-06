@@ -1,10 +1,11 @@
 <div align="center">
   <img src="https://github.com/pigeon-studios-uk.png?size=200" alt="Pigeon Studios" width="120" />
   <h1>Pigeon Studios</h1>
-  <p><strong>FiveM resources, tools and design for serious roleplay.</strong></p>
+  <p><strong>Apps, Discord bots, department systems and FiveM mods, from a UK design and development studio.</strong></p>
   <p>
     <a href="https://pigeonstudios.co.uk">Website</a> ·
-    <a href="https://pigeon-studios.tebex.store">Store</a> ·
+    <a href="https://pigeonstudios.co.uk/apps/">Apps</a> ·
+    <a href="https://pigeon-studios.tebex.store">FiveM store</a> ·
     <a href="https://discord.gg/2NFVWEUmDF">Discord</a> ·
     <a href="https://github.com/orgs/pigeon-studios-uk/discussions">Discussions</a> ·
     <a href="https://github.com/pigeon-studios-uk/.github/blob/main/LEGAL.md">Legal</a>
@@ -13,15 +14,21 @@
 
 ---
 
-We build scripts, models and tools for FiveM roleplay servers, from small free utilities to full systems. Everything here is **free**, under the [Pigeon Studios Free Licence](https://github.com/pigeon-studios-uk/.github/blob/main/licences/free/LICENSE.md). Our paid resources are on [our store](https://pigeon-studios.tebex.store), and are added to your Cfx.re account the moment you buy.
+We make free Windows apps and Discord bots, the Discord systems that run roleplay departments, and FiveM scripts and models. Everything here is **free**. The FiveM resources, bots and tools are open source under the [Pigeon Studios Free Licence](https://github.com/pigeon-studios-uk/.github/blob/main/licences/free/LICENSE.md); our desktop apps are free programs under the [Free App Licence (EULA)](https://pigeonstudios.co.uk/legal/app-licence/). Paid FiveM resources are on [our store](https://pigeon-studios.tebex.store), and department systems such as FlightPath are on [our website](https://pigeonstudios.co.uk/systems/).
 
-### Free releases
+<!-- A free release adds its own row to the FiveM table below (ci-templates release.mjs, addToProfile): it looks for rows
+     starting "| [**". Apps, bots and tools are written "| **[Name](link)** |" so new FiveM rows never land among them;
+     add those by hand. -->
+
+### FiveM resources
+
+Open source, for Qbox, QBCore, ESX or standalone servers.
 
 | | |
 |---|---|
 | [**Pigeon Dice**](https://github.com/pigeon-studios-uk/pigeon-dice) | Roleplay dice for FiveM: anything from a d20 to `2d6+3`, advantage, Fate dice, coins and ranges, shown in chat and above your head |
 | [**Pigeon Property Watch**](https://github.com/pigeon-studios-uk/pigeon-property-watch) | Finds properties nobody has used for weeks and reports them to Discord, for NoLag Properties and Qbox properties |
-| [**Pigeon Vehicle Access**](https://github.com/pigeon-studios-uk/pigeon-vehicle-access) | Decide who can drive which vehicles, by job, grade, gang, ACE permission or whitelist, for Qbox and QBCore |
+| [**Pigeon Vehicle Access**](https://github.com/pigeon-studios-uk/pigeon-vehicle-access) | Decide who can drive which vehicles, by job, grade, gang, ACE permission or whitelist, for Qbox, QBCore and ESX |
 | [**Pigeon Bucket Monitor**](https://github.com/pigeon-studios-uk/pigeon-bucket-monitor) | Logs routing bucket changes to Discord, warns when players are stuck in the wrong bucket, and gives staff commands to check and fix them |
 | [**Pigeon No NPC Aircraft**](https://github.com/pigeon-studios-uk/pigeon-no-npc-aircraft) | Stops NPC planes and helicopters from spawning or flying over your map, without touching players' aircraft |
 | [**Pigeon No Blind Fire**](https://github.com/pigeon-studios-uk/pigeon-no-blind-fire) | Stops players shooting blind from cover: they have to aim out before they can fire |
@@ -62,17 +69,33 @@ We build scripts, models and tools for FiveM roleplay servers, from small free u
 | [**Pigeon AFK Kick**](https://github.com/pigeon-studios-uk/pigeon-afk-kick) | Warns, then kicks, players who stand still too long, checked on the server, with staff left alone |
 | [**Pigeon Time and Weather**](https://github.com/pigeon-studios-uk/pigeon-time-weather) | The same time and weather for every player, changing by itself, with staff commands and a blackout, and no fighting with vMenu |
 | [**Pigeon Carry**](https://github.com/pigeon-studios-uk/pigeon-carry) | Carry another player over your shoulder or on your back, once they accept, checked by the server |
-| [**Steam Achievement Hunter**](https://github.com/pigeon-studios-uk/steam-achievement-hunter) | A free Windows app to see, sort and manage your Steam achievements: your whole library, your progress and stats, and the quick wins to go for next. No sign-in |
-| [**Monday to Discord**](https://github.com/pigeon-studios-uk/monday-to-discord) | Posts monday.com board activity to Discord, routed by rules |
-| [**Pigeon Versions**](https://github.com/pigeon-studios-uk/pigeon-versions) | The version registry and update checker every Pigeon Studios resource uses |
+
+### Windows apps
+
+| | |
+|---|---|
+| **[Steam Achievement Hunter](https://github.com/pigeon-studios-uk/steam-achievement-hunter)** | A free Windows app to see, sort and manage your Steam achievements: your whole library, your progress and stats, and the quick wins to go for next. No sign-in |
+
+### Discord bots
+
+| | |
+|---|---|
+| **[Tipoff](https://github.com/pigeon-studios-uk/tipoff)** | A Discord report bot: members report a message or a member in two clicks, and every report becomes a case moderators can claim, resolve and act on |
+
+### Tools
+
+| | |
+|---|---|
+| **[Monday to Discord](https://github.com/pigeon-studios-uk/monday-to-discord)** | Posts monday.com board activity to Discord, routed by rules |
+| **[Pigeon Versions](https://github.com/pigeon-studios-uk/pigeon-versions)** | The version registry and update checker every Pigeon Studios FiveM resource uses |
 
 Download from each repository's **Releases** page, not the green Code button. Releases are the tested, ready-to-install builds.
 
 ### Getting help
 
-Read the resource's README first; most questions are answered in its Troubleshooting section. Then ask in [Discussions](https://github.com/orgs/pigeon-studios-uk/discussions/categories/q-a) or the support channels of our [Discord](https://discord.gg/2NFVWEUmDF). See [Support](https://github.com/pigeon-studios-uk/.github/blob/main/SUPPORT.md) for what to include.
+Read the project's README first; most questions are answered in its Troubleshooting section. Then ask in [Discussions](https://github.com/orgs/pigeon-studios-uk/discussions/categories/q-a) or the support channels of our [Discord](https://discord.gg/2NFVWEUmDF). See [Support](https://github.com/pigeon-studios-uk/.github/blob/main/SUPPORT.md) for what to include.
 
-- **Found a bug?** Open an issue in that resource's repository.
+- **Found a bug?** Open an issue in that project's repository.
 - **Have an idea?** Post it in [Discussions → Ideas](https://github.com/orgs/pigeon-studios-uk/discussions/categories/ideas), or vote for one that's already there.
 - **News and releases** are posted in [Announcements](https://github.com/orgs/pigeon-studios-uk/discussions/categories/announcements).
 - **Found an exploit or vulnerability?** Don't post it publicly. Follow our [Security Policy](https://github.com/pigeon-studios-uk/.github/blob/main/SECURITY.md).
@@ -82,4 +105,4 @@ Read the resource's README first; most questions are answered in its Troubleshoo
 
 Pigeon Studios is the trading name of a sole trader based in England. Our terms are governed by the law of England and Wales. Every policy, licence and legal page is listed in [LEGAL.md](https://github.com/pigeon-studios-uk/.github/blob/main/LEGAL.md), including our [Terms of Sale](https://pigeonstudios.co.uk/legal/terms/), [Privacy Policy](https://pigeonstudios.co.uk/legal/privacy/), [Copyright & Takedown Policy](https://pigeonstudios.co.uk/legal/takedown/) and [Brand Guidelines](https://pigeonstudios.co.uk/legal/brand/).
 
-<sub>Pigeon Studios resources are mods for GTA V and FiveM. We're not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Cfx.re.</sub>
+<sub>Our FiveM resources are mods for GTA V and FiveM, our bots run on Discord and Steam Achievement Hunter works with Steam. We're not affiliated with or endorsed by Rockstar Games, Take-Two Interactive, Cfx.re, Discord or Valve.</sub>
