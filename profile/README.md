@@ -16,10 +16,6 @@
 
 We make free Windows apps and Discord bots, the Discord systems that run roleplay departments, and FiveM scripts and models. Everything here is **free**. The FiveM resources, bots and tools are open source under the [Pigeon Studios Free Licence](https://github.com/pigeon-studios-uk/.github/blob/main/licences/free/LICENSE.md); our desktop apps are free programs under the [Free App Licence (EULA)](https://pigeonstudios.co.uk/legal/app-licence/). Paid FiveM resources are on [our store](https://pigeon-studios.tebex.store), and department systems such as FlightPath are on [our website](https://pigeonstudios.co.uk/systems/).
 
-<!-- A free release adds its own row to the FiveM table below (ci-templates release.mjs, addToProfile): it looks for rows
-     starting "| [**". Apps, bots and tools are written "| **[Name](link)** |" so new FiveM rows never land among them;
-     add those by hand. -->
-
 ### FiveM resources
 
 Open source, for Qbox, QBCore, ESX or standalone servers.
@@ -74,20 +70,20 @@ Open source, for Qbox, QBCore, ESX or standalone servers.
 
 | | |
 |---|---|
-| **[Steam Achievement Hunter](https://github.com/pigeon-studios-uk/steam-achievement-hunter)** | A free Windows app to see, sort and manage your Steam achievements: your whole library, your progress and stats, and the quick wins to go for next. No sign-in |
+| [**Steam Achievement Hunter**](https://github.com/pigeon-studios-uk/steam-achievement-hunter) | A free Windows app to see, sort and manage your Steam achievements: your whole library, your progress and stats, and the quick wins to go for next. No sign-in |
 
 ### Discord bots
 
 | | |
 |---|---|
-| **[Tipoff](https://github.com/pigeon-studios-uk/tipoff)** | A Discord report bot: members report a message or a member in two clicks, and every report becomes a case moderators can claim, resolve and act on |
+| [**Tipoff**](https://github.com/pigeon-studios-uk/tipoff) | A Discord report bot: members report a message or a member in two clicks, and every report becomes a case moderators can claim, resolve and act on |
 
 ### Tools
 
 | | |
 |---|---|
-| **[Monday to Discord](https://github.com/pigeon-studios-uk/monday-to-discord)** | Posts monday.com board activity to Discord, routed by rules |
-| **[Pigeon Versions](https://github.com/pigeon-studios-uk/pigeon-versions)** | The version registry and update checker every Pigeon Studios FiveM resource uses |
+| [**Monday to Discord**](https://github.com/pigeon-studios-uk/monday-to-discord) | Posts monday.com board activity to Discord, routed by rules |
+| [**Pigeon Versions**](https://github.com/pigeon-studios-uk/pigeon-versions) | The version registry and update checker every Pigeon Studios FiveM resource uses |
 
 Download from each repository's **Releases** page, not the green Code button. Releases are the tested, ready-to-install builds.
 
