@@ -62,6 +62,7 @@ We build scripts, models and tools for FiveM roleplay servers, from small free u
 | [**Pigeon AFK Kick**](https://github.com/pigeon-studios-uk/pigeon-afk-kick) | Warns, then kicks, players who stand still too long, checked on the server, with staff left alone |
 | [**Pigeon Time and Weather**](https://github.com/pigeon-studios-uk/pigeon-time-weather) | The same time and weather for every player, changing by itself, with staff commands and a blackout, and no fighting with vMenu |
 | [**Pigeon Carry**](https://github.com/pigeon-studios-uk/pigeon-carry) | Carry another player over your shoulder or on your back, once they accept, checked by the server |
+| [**Steam Achievement Hunter**](https://github.com/pigeon-studios-uk/steam-achievement-hunter) | A free Windows app to see, sort and manage your Steam achievements: your whole library, your progress and stats, and the quick wins to go for next. No sign-in |
 | [**Monday to Discord**](https://github.com/pigeon-studios-uk/monday-to-discord) | Posts monday.com board activity to Discord, routed by rules |
 | [**Pigeon Versions**](https://github.com/pigeon-studios-uk/pigeon-versions) | The version registry and update checker every Pigeon Studios resource uses |
 
