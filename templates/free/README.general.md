@@ -19,6 +19,7 @@ Replace every placeholder in double curly braces, delete sections that don't app
 
   <p>
     <a href="https://github.com/pigeon-studios-uk/{{REPO}}/releases/latest"><strong>Download</strong></a> ·
+    <a href="https://pigeonstudios.co.uk/free/{{REPO}}/">Website</a> ·
     <a href="#getting-started">Get started</a> ·
     <a href="#configuration">Configure</a> ·
     <a href="CHANGELOG.md">Changelog</a> ·

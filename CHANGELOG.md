@@ -4,6 +4,13 @@ All notable changes to the Pigeon Studios repository standards are documented he
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.18.0] - 2026-12-08
+
+### Changed
+
+- Free READMEs (`templates/free/README.md` and `README.general.md`): the link row under the badges has a **Website** link to the resource's own page on the site, `https://pigeonstudios.co.uk/free/<repo>/`, after Download. The page has the install steps, changelog and downloads too, and a link from GitHub helps search engines find it.
+- `Publish-PigeonProject.ps1` sets a new repository's GitHub website to its own page (`/free/<repo>/`) instead of the general `/free/` page, and moves a repository still on the general page to its own. Every public repository was moved by hand on 8 December 2026; Tipoff and Steam Achievement Hunter point at their app pages.
+
 ## [2.17.0] - 2026-12-05
 
 ### Added

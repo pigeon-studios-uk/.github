@@ -116,7 +116,10 @@ if ($repoExists) {
 # frameworks from the topics, so nothing here is ever overwritten or removed.
 $missing = @{}
 if (-not $live.description) { $missing.description = $githubDescription }
-if (-not $live.homepage) { $missing.homepage = 'https://pigeonstudios.co.uk/free/' }
+# The website is the resource's own page on our site (/free/<repo>/), which search engines then find through GitHub.
+# A repository still on the old general /free/ address is moved to its own page.
+$ownPage = "https://pigeonstudios.co.uk/free/$path/"
+if (-not $live.homepage -or $live.homepage -eq 'https://pigeonstudios.co.uk/free/') { $missing.homepage = $ownPage }
 if ($missing.Count) { Invoke-GitHub PATCH "/repos/$org/$path" $missing | Out-Null }
 $liveTopics = @($live.topics | Where-Object { $_ })
 $newTopics = @($githubTopics | Where-Object { $liveTopics -notcontains $_ })
